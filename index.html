@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بقالة بلدنا | منتجات غذائية طازة لباب بيتك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF3E7;
+    --surface:#FFFFFF;
+    --surface-alt:#FFFDF8;
+    --text:#2B2118;
+    --text-soft:#6B5B3A;
+    --primary:#2F5233;
+    --primary-dark:#1E3A21;
+    --primary-light:#3F6A45;
+    --accent:#E8A33D;
+    --accent-dark:#C9852B;
+    --sale:#C84B31;
+    --border:#E8DCC0;
+    --shadow: 0 10px 30px rgba(43,33,24,0.08);
+    --radius-lg: 22px;
+    --radius-md: 14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Cairo', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  img,svg{display:block; max-width:100%;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none;}
+  ul{list-style:none;}
+  a{color:inherit; text-decoration:none;}
+  .display{font-family:'Lalezar', 'Cairo', sans-serif; font-weight:400; letter-spacing:0.5px;}
+  .container{max-width:1180px; margin:0 auto; padding:0 24px;}
+  ::selection{background:var(--accent); color:#fff;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:3px solid var(--accent-dark);
+    outline-offset:2px;
+  }
+
+  /* ---------- background texture ---------- */
+  .grain-bg{
+    position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.5;
+    background-image: radial-gradient(circle at 1px 1px, rgba(43,33,24,0.06) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  /* ---------- header ---------- */
+  header.site-header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,243,231,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{
+    display:flex; align-items:center; gap:20px;
+    padding:14px 24px;
+  }
+  .logo{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+  .logo svg{width:38px; height:38px;}
+  .logo-text{display:flex; flex-direction:column; line-height:1.1;}
+  .logo-text strong{font-family:'Lalezar', sans-serif; font-size:22px; color:var(--primary-dark);}
+  .logo-text span{font-size:11px; color:var(--text-soft); letter-spacing:0.5px;}
+
+  .search-wrap{
+    flex:1; max-width:480px; margin:0 auto;
+    position:relative;
+  }
+  .search-wrap input{
+    width:100%; padding:11px 44px 11px 16px;
+    border:1.5px solid var(--border); border-radius:999px;
+    background:var(--surface); font-size:14.5px; color:var(--text);
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .search-wrap input:focus{border-color:var(--primary); box-shadow:0 0 0 4px rgba(47,82,51,0.10); outline:none;}
+  .search-wrap svg{position:absolute; right:16px; top:50%; transform:translateY(-50%); width:17px; height:17px; opacity:0.45;}
+
+  .cart-btn{
+    position:relative; display:flex; align-items:center; gap:8px;
+    background:var(--primary); color:#fff; padding:10px 18px; border-radius:999px;
+    font-weight:600; font-size:14.5px; flex-shrink:0;
+    transition:transform .15s, background .2s;
+  }
+  .cart-btn:hover{background:var(--primary-dark); transform:translateY(-1px);}
+  .cart-btn svg{width:19px; height:19px;}
+  .cart-badge{
+    position:absolute; top:-7px; left:-7px;
+    background:var(--sale); color:#fff; font-size:11px; font-weight:700;
+    min-width:20px; height:20px; border-radius:999px;
+    display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--bg);
+    transition:transform .25s;
+  }
+  .cart-badge.pop{animation:pop .35s ease;}
+  @keyframes pop{0%{transform:scale(1);}40%{transform:scale(1.4);}100%{transform:scale(1);}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; z-index:1;
+    padding:64px 0 50px;
+    overflow:hidden;
+  }
+  .hero-inner{
+    display:grid; grid-template-columns:1.05fr 0.95fr; align-items:center; gap:40px;
+  }
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--surface); border:1px solid var(--border); color:var(--primary-dark);
+    padding:6px 14px; border-radius:999px; font-size:13px; font-weight:600; margin-bottom:18px;
+  }
+  .hero-eyebrow span.dot{width:7px; height:7px; border-radius:50%; background:var(--accent);}
+  .hero h1{
+    font-family:'Lalezar', sans-serif; font-weight:400;
+    font-size:clamp(34px, 5vw, 54px); line-height:1.18; color:var(--primary-dark);
+    margin-bottom:18px;
+  }
+  .hero h1 .accent-word{color:var(--accent-dark);}
+  .hero p.lead{
+    font-size:17px; color:var(--text-soft); max-width:480px; margin-bottom:28px;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:34px;}
+  .btn-primary{
+    background:var(--primary); color:#fff; padding:14px 28px; border-radius:999px;
+    font-weight:700; font-size:15.5px; display:inline-flex; align-items:center; gap:8px;
+    box-shadow:var(--shadow);
+    transition:transform .18s, background .2s;
+  }
+  .btn-primary:hover{background:var(--primary-dark); transform:translateY(-2px);}
+  .btn-ghost{
+    background:transparent; color:var(--primary-dark); padding:14px 22px; border-radius:999px;
+    font-weight:700; font-size:15.5px; border:1.5px solid var(--border);
+    transition:border-color .2s, background .2s;
+  }
+  .btn-ghost:hover{border-color:var(--primary); background:rgba(47,82,51,0.06);}
+  .hero-trust{display:flex; gap:26px; flex-wrap:wrap;}
+  .hero-trust div{display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--text-soft); font-weight:600;}
+  .hero-trust svg{width:20px; height:20px; color:var(--primary);}
+
+  .hero-art{
+    position:relative; display:flex; justify-content:center; align-items:center;
+  }
+  .hero-art .blob{
+    position:absolute; width:380px; height:380px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff6e2 0%, var(--accent) 120%);
+    opacity:0.35; filter:blur(2px);
+  }
+  .hero-art svg{
+    position:relative; width:100%; max-width:380px;
+    animation:float 5s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+
+  /* ---------- categories ---------- */
+  .categories{
+    position:relative; z-index:1;
+    padding:6px 0 30px;
+  }
+  .cat-scroll{
+    display:flex; gap:10px; overflow-x:auto; padding:4px 2px 10px;
+    scrollbar-width:none;
+  }
+  .cat-scroll::-webkit-scrollbar{display:none;}
+  .chip{
+    flex-shrink:0; padding:10px 20px; border-radius:999px;
+    background:var(--surface); border:1.5px solid var(--border); color:var(--text-soft);
+    font-weight:600; font-size:14px; transition:all .18s;
+  }
+  .chip:hover{border-color:var(--primary-light);}
+  .chip.active{background:var(--primary); border-color:var(--primary); color:#fff;}
+
+  /* ---------- products ---------- */
+  .products-section{position:relative; z-index:1; padding-bottom:80px;}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:22px; gap:12px; flex-wrap:wrap;}
+  .section-head h2{font-family:'Lalezar', sans-serif; font-weight:400; font-size:28px; color:var(--primary-dark);}
+  .section-head .count{font-size:14px; color:var(--text-soft);}
+
+  .product-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:20px;
+  }
+  .product-card{
+    background:var(--surface); border-radius:var(--radius-lg); padding:18px;
+    border:1px solid var(--border);
+    display:flex; flex-direction:column;
+    transition:transform .2s, box-shadow .2s;
+    position:relative;
+  }
+  .product-card:hover{transform:translateY(-4px); box-shadow:var(--shadow);}
+  .product-image{
+    background:var(--surface-alt); border-radius:var(--radius-md);
+    aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+    margin-bottom:14px; overflow:hidden; position:relative;
+  }
+  .product-image svg{width:78%; height:78%;}
+  .stamp{
+    position:absolute; top:10px; left:10px;
+    width:54px; height:54px; border-radius:50%;
+    background:var(--sale); color:#fff;
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    transform:rotate(-14deg);
+    font-weight:800; font-size:11px; text-align:center; line-height:1.15;
+    border:2px dashed rgba(255,255,255,0.7);
+    box-shadow:0 4px 10px rgba(200,75,49,0.35);
+  }
+  .stamp strong{font-size:14px;}
+  .product-name{font-weight:700; font-size:15.5px; margin-bottom:3px;}
+  .product-unit{font-size:12.5px; color:var(--text-soft); margin-bottom:12px;}
+  .product-footer{margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .price-wrap{display:flex; flex-direction:column;}
+  .price{font-family:'Tajawal', sans-serif; font-weight:700; font-size:18px; color:var(--primary-dark);}
+  .price-old{font-size:12.5px; color:var(--text-soft); text-decoration:line-through;}
+
+  .add-btn{
+    background:var(--accent); color:#fff; width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    transition:background .2s, transform .15s;
+  }
+  .add-btn:hover{background:var(--accent-dark); transform:scale(1.07);}
+  .add-btn svg{width:20px; height:20px;}
+
+  .qty-stepper{
+    display:flex; align-items:center; gap:0; background:var(--primary); border-radius:999px; overflow:hidden;
+  }
+  .qty-stepper button{color:#fff; width:32px; height:32px; font-size:18px; font-weight:700; display:flex; align-items:center; justify-content:center;}
+  .qty-stepper button:hover{background:var(--primary-dark);}
+  .qty-stepper .qty-val{color:#fff; font-weight:700; min-width:22px; text-align:center; font-size:14px;}
+
+  .empty-state{
+    grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--text-soft);
+  }
+  .empty-state svg{width:64px; height:64px; margin:0 auto 14px; opacity:0.5;}
+  .empty-state h3{font-family:'Lalezar', sans-serif; font-size:22px; color:var(--primary-dark); margin-bottom:6px; font-weight:400;}
+
+  /* ---------- features strip ---------- */
+  .features{position:relative; z-index:1; background:var(--primary); padding:46px 0;}
+  .features .container{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:24px;}
+  .feature-item{display:flex; gap:14px; align-items:flex-start; color:#fff;}
+  .feature-item .ic{
+    width:44px; height:44px; border-radius:12px; background:rgba(255,255,255,0.12);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .feature-item .ic svg{width:22px; height:22px;}
+  .feature-item h4{font-size:15.5px; margin-bottom:4px;}
+  .feature-item p{font-size:13px; opacity:0.78; line-height:1.5;}
+
+  /* ---------- footer ---------- */
+  footer{position:relative; z-index:1; background:var(--primary-dark); color:#fff; padding:50px 0 24px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:32px; margin-bottom:32px;}
+  .footer-grid h4{font-size:15px; margin-bottom:14px; font-weight:700;}
+  .footer-grid p, .footer-grid li{font-size:13.5px; opacity:0.75; margin-bottom:8px; line-height:1.7;}
+  .footer-logo{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+  .footer-logo svg{width:32px; height:32px;}
+  .footer-logo strong{font-family:'Lalezar', sans-serif; font-size:20px;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.12); padding-top:18px; font-size:12.5px; opacity:0.6; text-align:center;}
+
+  /* ---------- cart drawer ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(43,33,24,0.45); z-index:90;
+    opacity:0; pointer-events:none; transition:opacity .25s;
+  }
+  .overlay.show{opacity:1; pointer-events:auto;}
+  .cart-drawer{
+    position:fixed; top:0; bottom:0; right:0; width:min(400px, 92vw);
+    background:var(--bg); z-index:91; box-shadow:-12px 0 40px rgba(0,0,0,0.15);
+    display:flex; flex-direction:column;
+    transform:translateX(100%); transition:transform .3s ease;
+  }
+  .cart-drawer.open{transform:translateX(0);}
+  .cart-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 22px; border-bottom:1px solid var(--border);
+  }
+  .cart-head h3{font-family:'Lalezar', sans-serif; font-size:21px; color:var(--primary-dark); font-weight:400;}
+  .close-btn{width:34px; height:34px; border-radius:50%; background:var(--surface); display:flex; align-items:center; justify-content:center; border:1px solid var(--border);}
+  .close-btn svg{width:16px; height:16px;}
+  .cart-items{flex:1; overflow-y:auto; padding:14px 22px;}
+  .cart-row{display:flex; gap:12px; align-items:center; padding:14px 0; border-bottom:1px solid var(--border);}
+  .cart-row .ci-img{width:56px; height:56px; border-radius:12px; background:var(--surface-alt); flex-shrink:0; display:flex; align-items:center; justify-content:center;}
+  .cart-row .ci-img svg{width:80%; height:80%;}
+  .cart-row .ci-info{flex:1; min-width:0;}
+  .cart-row .ci-info h5{font-size:14.5px; font-weight:700; margin-bottom:2px;}
+  .cart-row .ci-info span{font-size:12.5px; color:var(--text-soft);}
+  .cart-row .ci-remove{color:var(--sale); font-size:12px; font-weight:700; margin-top:6px;}
+  .cart-row .ci-right{display:flex; flex-direction:column; align-items:flex-end; gap:8px;}
+  .cart-row .ci-price{font-weight:700; font-family:'Tajawal', sans-serif; color:var(--primary-dark); font-size:14.5px;}
+
+  .cart-empty{text-align:center; padding:60px 16px; color:var(--text-soft);}
+  .cart-empty svg{width:60px; height:60px; margin:0 auto 14px; opacity:0.45;}
+  .cart-empty h4{font-family:'Lalezar', sans-serif; font-size:19px; color:var(--primary-dark); margin-bottom:6px; font-weight:400;}
+
+  .cart-footer{padding:20px 22px; border-top:1px solid var(--border); background:var(--surface-alt);}
+  .cart-sub-row{display:flex; justify-content:space-between; font-size:14px; color:var(--text-soft); margin-bottom:6px;}
+  .cart-total-row{display:flex; justify-content:space-between; font-size:18px; font-weight:800; color:var(--primary-dark); margin-bottom:16px;}
+  .checkout-btn{
+    width:100%; background:var(--accent); color:#fff; padding:15px; border-radius:14px;
+    font-weight:800; font-size:15.5px; transition:background .2s;
+  }
+  .checkout-btn:hover{background:var(--accent-dark);}
+  .checkout-btn:disabled{opacity:0.5; cursor:not-allowed;}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed; bottom:26px; right:26px; z-index:120;
+    background:var(--primary-dark); color:#fff; padding:14px 20px; border-radius:14px;
+    display:flex; align-items:center; gap:10px; font-size:14px; font-weight:600;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+    transform:translateY(140%); transition:transform .35s ease;
+  }
+  .toast.show{transform:translateY(0);}
+  .toast svg{width:18px; height:18px; color:var(--accent);}
+
+  @media (max-width:880px){
+    .hero-inner{grid-template-columns:1fr; text-align:center;}
+    .hero p.lead{margin-left:auto; margin-right:auto;}
+    .hero-ctas, .hero-trust{justify-content:center;}
+    .hero-art{order:-1; margin-bottom:10px;}
+    .hero-art svg{max-width:260px;}
+    .footer-grid{grid-template-columns:1fr; gap:26px;}
+    .search-wrap{display:none;}
+  }
+  @media (max-width:520px){
+    .header-inner{padding:12px 16px;}
+    .logo-text span{display:none;}
+    .product-grid{grid-template-columns:repeat(auto-fill, minmax(150px,1fr));}
+    .stamp{width:46px; height:46px; font-size:9.5px;}
+    .stamp strong{font-size:12px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+<div class="grain-bg"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#" class="logo" aria-label="بقالة بلدنا - الصفحة الرئيسية">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M22,40 L78,40 L72,82 Q71,88 65,88 L35,88 Q29,88 28,82 Z" fill="#E8A33D"/>
+  <path d="M22,40 L78,40 L74,52 L26,52 Z" fill="#C9852B"/>
+  <path d="M35,40 Q35,18 50,18 Q65,18 65,40" fill="none" stroke="#2F5233" stroke-width="6" stroke-linecap="round"/>
+  <g stroke="#C9852B" stroke-width="2.5" opacity="0.7">
+    <line x1="32" y1="58" x2="35" y2="78"/>
+    <line x1="50" y1="58" x2="50" y2="78"/>
+    <line x1="68" y1="58" x2="65" y2="78"/>
+  </g>
+</svg>
+      <span class="logo-text"><strong>بقالة بلدنا</strong><span>منتجات بلدي طازة</span></span>
+    </a>
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="دور على أرز، زيت، جبنة...">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </div>
+    <button class="cart-btn" id="cartOpenBtn" aria-label="السلة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span>السلة</span>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <div class="hero-eyebrow"><span class="dot"></span> توصيل لكل أحياء المدينة</div>
+      <h1>منتجاتك الغذائية <span class="accent-word">طازة وبسعر مظبوط</span> لباب بيتك</h1>
+      <p class="lead">من الأرز والسكر لحد العسل البلدي والجبنة، كل احتياجات المطبخ المصري في مكان واحد، بأسعار واضحة من غير مفاجآت.</p>
+      <div class="hero-ctas">
+        <a href="#products" class="btn-primary">
+          ابدأ التسوق
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </a>
+        <a href="#categories" class="btn-ghost">تصفح الأقسام</a>
+      </div>
+      <div class="hero-trust">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg> منتجات طازة يوميًا</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg> توصيل سريع</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> الدفع عند الاستلام</div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="blob"></div>
+      <svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="210" cy="335" rx="160" ry="18" fill="#2B2118" opacity="0.10"/>
+
+  <!-- veggies peeking from behind crate -->
+  <g>
+    <ellipse cx="120" cy="160" rx="38" ry="44" fill="#5B2C5E"/>
+    <path d="M110,122 Q120,108 132,120" fill="none" stroke="#4F7942" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="300" cy="155" rx="40" ry="46" fill="#C84B31"/>
+    <path d="M288,116 Q300,100 314,114" fill="none" stroke="#4F7942" stroke-width="6" stroke-linecap="round"/>
+    <path d="M150,150 Q170,90 200,150 Q210,95 225,150 Q245,95 260,150" fill="#4F7942"/>
+  </g>
+
+  <!-- crate body -->
+  <path d="M55,170 L365,170 L340,330 L80,330 Z" fill="#C9852B"/>
+  <path d="M55,170 L365,170 L356,196 L64,196 Z" fill="#E0A050"/>
+  <g stroke="#A8672A" stroke-width="5">
+    <line x1="64" y1="196" x2="86" y2="330"/>
+    <line x1="148" y1="196" x2="158" y2="330"/>
+    <line x1="232" y1="196" x2="232" y2="330"/>
+    <line x1="316" y1="196" x2="306" y2="330"/>
+    <line x1="356" y1="196" x2="334" y2="330"/>
+  </g>
+  <g stroke="#8B5A2B" stroke-width="6">
+    <line x1="60" y1="222" x2="360" y2="222"/>
+    <line x1="58" y1="262" x2="362" y2="262"/>
+    <line x1="56" y1="300" x2="364" y2="300"/>
+  </g>
+  <rect x="55" y="170" width="310" height="26" fill="#D9974A"/>
+
+  <!-- fruits sitting on top edge of crate -->
+  <circle cx="95" cy="186" r="20" fill="#C84B31"/>
+  <path d="M90,168 Q95,158 102,167" fill="none" stroke="#4F7942" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="335" cy="188" r="19" fill="#E8A33D"/>
+  <path d="M330,170 Q335,160 342,169" fill="none" stroke="#4F7942" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="210" cy="184" rx="22" ry="20" fill="#F2B705"/>
+</svg>
+    </div>
+  </div>
+</section>
+
+<nav class="categories" id="categories">
+  <div class="container">
+    <div class="cat-scroll" id="catScroll"></div>
+  </div>
+</nav>
+
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="section-head">
+      <h2>كل المنتجات</h2>
+      <span class="count" id="resultCount"></span>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <div class="feature-item">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <div><h4>منتجات أصلية 100%</h4><p>كل المنتجات من موردين موثوقين وتواريخ صلاحية مضمونة.</p></div>
+    </div>
+    <div class="feature-item">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <div><h4>توصيل في نفس اليوم</h4><p>اطلب قبل الساعة 5 العصر ويوصلك الطلب بليل.</p></div>
+    </div>
+    <div class="feature-item">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21l7.78-7.55 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      <div><h4>اختيار يدوي بعناية</h4><p>بنختار المنتجات بنفسنا قبل ما توصلك.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M22,40 L78,40 L72,82 Q71,88 65,88 L35,88 Q29,88 28,82 Z" fill="#E8A33D"/>
+  <path d="M22,40 L78,40 L74,52 L26,52 Z" fill="#C9852B"/>
+  <path d="M35,40 Q35,18 50,18 Q65,18 65,40" fill="none" stroke="#2F5233" stroke-width="6" stroke-linecap="round"/>
+  <g stroke="#C9852B" stroke-width="2.5" opacity="0.7">
+    <line x1="32" y1="58" x2="35" y2="78"/>
+    <line x1="50" y1="58" x2="50" y2="78"/>
+    <line x1="68" y1="58" x2="65" y2="78"/>
+  </g>
+</svg><strong>بقالة بلدنا</strong></div>
+        <p>بقالة إلكترونية بتقدم المنتجات الغذائية الأساسية لبيتك بسعر عادل وجودة تقدر تثق فيها.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul><li><a href="#products">المنتجات</a></li><li><a href="#categories">الأقسام</a></li><li><a href="#">عن المتجر</a></li><li><a href="#">تواصل معنا</a></li></ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <p>هاتف: 01000000000</p>
+        <p>مواعيد العمل: يوميًا من 9 صباحًا لـ 12 بالليل</p>
+        <p>القاهرة، مصر</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 بقالة بلدنا — كل الحقوق محفوظة. هذا مشروع فرونت اند تجريبي.</div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات">
+  <div class="cart-head">
+    <h3>سلة المشتريات</h3>
+    <button class="close-btn" id="cartCloseBtn" aria-label="قفل السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-sub-row"><span>عدد القطع</span><span id="cartCount">0</span></div>
+    <div class="cart-total-row"><span>الإجمالي</span><span id="cartTotal">0 ج.م</span></div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>إتمام الطلب</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+  <span id="toastText">تمت الإضافة للسلة</span>
+</div>
+
+<script>
+/* ================= ICONS (مرسومة يدويًا، مش صور محملة من النت) ================= */
+const ICONS = {"tomato_sauce": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <ellipse cx=\"100\" cy=\"183\" rx=\"48\" ry=\"9\" fill=\"#000\" opacity=\"0.08\"/>\n  <path d=\"M70,70 Q70,62 100,62 Q130,62 130,70 L130,176 Q130,186 100,186 Q70,186 70,176 Z\" fill=\"#C9C9C9\"/>\n  <ellipse cx=\"100\" cy=\"70\" rx=\"30\" ry=\"8\" fill=\"#E2E2E2\"/>\n  <path d=\"M72,96 L128,96 L128,156 L72,156 Z\" fill=\"#C84B31\"/>\n  <circle cx=\"100\" cy=\"118\" r=\"15\" fill=\"#E2452B\"/>\n  <path d=\"M93,106 Q100,100 107,106\" fill=\"none\" stroke=\"#4F7942\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <ellipse cx=\"96\" cy=\"113\" rx=\"3\" ry=\"5\" fill=\"#F2745C\" opacity=\"0.6\"/>\n  <text x=\"100\" y=\"142\" text-anchor=\"middle\" font-family=\"Tajawal, Arial\" font-size=\"10.5\" fill=\"#FFFFFF\">صلصة طماطم</text>\n</svg>", "milk": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <ellipse cx=\"100\" cy=\"183\" rx=\"46\" ry=\"9\" fill=\"#000\" opacity=\"0.08\"/>\n  <path d=\"M72,90 L128,90 L128,178 Q128,186 120,186 L80,186 Q72,186 72,178 Z\" fill=\"#FFFFFF\"/>\n  <path d=\"M72,90 L100,68 L128,90 Z\" fill=\"#FFFFFF\"/>\n  <path d=\"M72,90 L100,68 L128,90 Z\" fill=\"none\" stroke=\"#3B6FA0\" stroke-width=\"2\"/>\n  <path d=\"M72,90 L128,90 L128,178 Q128,186 120,186 L80,186 Q72,186 72,178 Z\" fill=\"none\" stroke=\"#3B6FA0\" stroke-width=\"2\"/>\n  <rect x=\"72\" y=\"120\" width=\"56\" height=\"22\" fill=\"#3B6FA0\"/>\n  <text x=\"100\" y=\"135\" text-anchor=\"middle\" font-family=\"Tajawal, Arial\" font-size=\"11\" fill=\"#FFFFFF\">لبن</text>\n  <line x1=\"86\" y1=\"68\" x2=\"86\" y2=\"90\" stroke=\"#3B6FA0\" stroke-width=\"1.5\" opacity=\"0.5\"/>\n  <line x1=\"114\" y1=\"68\" x2=\"114\" y2=\"90\" stroke=\"#3B6FA0\" stroke-width=\"1.5\" opacity=\"0.5\"/>\n  <text x=\"100\" y=\"168\" text-anchor=\"middle\" font-family=\"Tajawal, Arial\" font-size=\"12\" fill=\"#6B5B3A\">لبن جاهز</text>\n</svg>", "rice": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <ellipse cx=\"100\" cy=\"183\" rx=\"58\" ry=\"9\" fill=\"#000\" opacity=\"0.08\"/>\n  <path d=\"M68,68 L132,68 L148,176 Q149,188 137,188 L63,188 Q51,188 52,176 Z\" fill=\"#E9DCC3\"/>\n  <path d=\"M68,68 L132,68 L148,176 Q149,188 137,188 L63,188 Q51,188 52,176 Z\" fill=\"none\" stroke=\"#C9B98C\" stroke-width=\"2\"/>\n  <path d=\"M70,68 L130,68 L126,52 L74,52 Z\" fill=\"#D8C7A0\"/>\n  <rect x=\"62\" y=\"44\" width=\"76\" height=\"16\" rx=\"5\" fill=\"#C9B98C\"/>\n  <rect x=\"76\" y=\"92\" width=\"48\" height=\"60\" rx=\"10\" fill=\"#2F5233\"/>\n  <g fill=\"#FAF3E7\">\n    <ellipse cx=\"92\" cy=\"110\" rx=\"5\" ry=\"9\" transform=\"rotate(-20 92 110)\"/>\n    <ellipse cx=\"108\" cy=\"106\" rx=\"5\" ry=\"9\" transform=\"rotate(15 108 106)\"/>\n    <ellipse cx=\"100\" cy=\"124\" rx=\"5\" ry=\"9\" transform=\"rotate(-10 100 124)\"/>\n    <ellipse cx=\"84\" cy=\"132\" rx=\"5\" ry=\"9\" transform=\"rotate(25 84 132)\"/>\n    <ellipse cx=\"116\" cy=\"134\" rx=\"5\" ry=\"9\" transform=\"rotate(-25 116 134)\"/>\n  </g>\n  <text x=\"100\" y=\"168\" text-anchor=\"middle\" font-family=\"Tajawal, Arial\" font-size=\"13\" fill=\"#6B5B3A\">أرز أبيض</text>\n</svg>", "fava_beans": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <ellipse cx=\"100\" cy=\"183\" rx=\"48\" ry=\"9\" fill=\"#000\" opacity=\"0.08\"/>\n  <path d=\"M70,70 Q70,62 100,62 Q130,62 130,70 L130,176 Q130,186 100,186 Q70,186 70,176 Z\" fill=\"#C9C9C9\"/>\n  <ellipse cx=\"100\" cy=\"70\" rx=\"30\" ry=\"8\" fill=\"#E2E2E2\"/>\n  <path d=\"M72,96 L128,96 L128,156 L72,156 Z\" fill=\"#4F7942\"/>\n  <g fill=\"#6B8E4E\">\n    <ellipse cx=\"90\" cy=\"114\" rx=\"8\" ry=\"11\" transform=\"rotate(-15 90 114)\"/>\n    <ellipse cx=\"108\" cy=\"118\" rx=\"8\" ry=\"11\" transform=\"rotate(20 108 118)\"/>\n    <ellipse cx=\"98\" cy=\"130\" rx=\"8\" ry=\"11\" transform=\"rotate(-5 98 130)\"/>\n  </g>\n  <text x=\"100\" y=\"142\" text-anchor=\"middle\" font-family=\"Tajawal, Arial\" font-size=\"11\" fill=\"#FFFFFF\">فول مدمس</text>\n</svg>", "hero_crate": "<svg viewBox=\"0 0 420 360\" xmlns=\"http://www.w3.org/2000/svg\">\n  <ellipse cx=\"210\" cy=\"335\" rx=\"160\" ry=\"18\" fill=\"#2B2118\" opacity=\"0.10\"/>\n\n  <!-- veggies peeking from behind crate -->\n  <g>\n    <ellipse cx=\"120\" cy=\"160\" rx=\"38\" ry=\"44\" fill=\"#5B2C5E\"/>\n    <path d=\"M110,122 Q120,108 132,120\" fill=\"none\" stroke=\"#4F7942\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <ellipse cx=\"300\" cy=\"155\" rx=\"40\" ry=\"46\" fill=\"#C84B31\"/>\n    <path d=\"M288,116 Q300,100 314,114\" fill=\"none\" stroke=\"#4F7942\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <path d=\"M150,150 Q170,90 200,150 Q210,95 225,150 Q245,95 260,150\" fill=\"#4F7942\"/>\n  </g>\n\n  <!-- crate body -->\n  <path d=\"M55,170 L365,170 L340,330 L80,330 Z\" fill=\"#C9852B\"/>\n  <path d=\"M55,170 L365,170 L356,196 L64,196 Z\" fill=\"#E0A050\"/>\n  <g stroke=\"#A8672A\" stroke-width=\"5\">\n    <line x1=\"64\" y1=\"196\" x2=\"86\" y2=\"330\"/>\n    <line x1=\"148\" y1=\"196\" x2=\"158\" y2=\"330\"/>\n    <line x1=\"232\" y1=\"196\" x2=\"232\" y2=\"330\"/>\n    <line x1=\"316\" y1=\"196\" x2=\"306\" y2=\"330\"/>\n    <line x1=\"356\" y1=\"196\" x2=\"334\" y2=\"330\"/>\n  </g>\n  <g stroke=\"#8B5A2B\" stroke-width=\"6\">\n    <line x1=\"60\" y1=\"222\" x2=\"360\" y2=\"222\"/>\n    <line x1=\"58\" y1=\"262\" x2=\"362\" y2=\"262\"/>\n    <line x1=\"56\" y1=\"300\" x2=\"364\" y2=\"300\"/>\n  </g>\n  <rect x=\"55\" y=\"170\" width=\"310\" height=\"26\" fill=\"#D9974A\"/>\n\n  <!-- fruits sitting on top edge of crate -->\n  <circle cx=\"95\" cy=\"186\" r=\"20\" fill=\"#C84B31\"/>\n  <path d=\"M90,168 Q95,158 102,167\" fill=\"none\" stroke=\"#4F7942\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <circle cx=\"335\" cy=\"188\" r=\"19\" fill=\"#E8A33D\"/>\n  <path d=\"M330,170 Q335,160 342,169\" fill=\"none\" stroke=\"#4F7942\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <ellipse cx=\"210\" cy=\"184\" rx=\"22\" ry=\"20\" fill=\"#F2B705\"/>\n</svg>", "cheese": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <ellipse cx=\"100\" cy=\"178\" rx=\"58\" ry=\"9\" fill=\"#000\" opacity=\"0.08\"/>\n  <path d=\"M56,150 L144,150 L144,172 Q144,180 136,180 L64,180 Q56,180 56,172 Z\" fill=\"#4A6FA5\"/>\n  <path d=\"M58,86 L142,86 L150,150 L50,150 Z\" fill=\"#FFFDF5\"/>\n  <path d=\"M58,86 L142,86 L150,150 L50,150 Z\" fill=\"none\" stroke=\"#E7E0CC\" stroke-width=\"2\"/>\n  <g fill=\"#E7E0CC\">\n    <circle cx=\"84\" cy=\"110\" r=\"4\"/>\n    <circle cx=\"112\" cy=\"104\" r=\"3.5\"/>\n    <circle cx=\"100\" cy=\"128\" r=\"4.5\"/>\n    <circle cx=\"124\" cy=\"122\" r=\"3\"/>\n    <circle cx=\"74\" cy=\"132\" r=\"3.5\"/>\n  </g>\n  <path d=\"M56,150 L144,150 L138,158 L62,158 Z\" fill=\"#3A5A87\"/>\n  <text x=\"100\" y=\"172\" text-anchor=\"middle\" font-family=\"Tajawal, Arial\" font-size=\"11\" fill=\"#FFFFFF\">جبنة بيضاء</text>\n</svg>", "tea": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <ellipse cx=\"100\" cy=\"183\" rx=\"52\" ry=\"9\" fill=\"#000\" opacity=\"0.08\"/>\n  <rect x=\"62\" y=\"64\" width=\"76\" height=\"120\" rx=\"6\" fill=\"#7A2E2E\"/>\n  <rect x=\"62\" y=\"64\" width=\"76\" height=\"20\" rx=\"6\" fill=\"#5E2222\"/>\n  <rect x=\"72\" y=\"96\" width=\"56\" height=\"76\" rx=\"4\" fill=\"#FAF3E7\"/>\n  <path d=\"M88,150 Q88,134 100,134 Q112,134 112,150\" fill=\"none\" stroke=\"#7A2E2E\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <path d=\"M93,134 Q90,122 96,112\" fill=\"none\" stroke=\"#A8C9A1\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <path d=\"M107,134 Q110,120 104,108\" fill=\"none\" stroke=\"#A8C9A1\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <ellipse cx=\"100\" cy=\"156\" rx=\"14\" ry=\"6\" fill=\"#7A2E2E\" opacity=\"0.85\"/>\n  <text x=\"100\" y=\"178\" text-anchor=\"middle\" font-family=\"Tajawal, Arial\" font-size=\"12\" fill=\"#FAF3E7\">شاي</text>\n</svg>", "honey": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <ellipse cx=\"100\" cy=\"183\" rx=\"50\" ry=\"9\" fill=\"#000\" opacity=\"0.08\"/>\n  <rect x=\"84\" y=\"46\" width=\"32\" height=\"16\" rx=\"3\" fill=\"#C9852B\"/>\n  <path d=\"M76,62 L124,62 Q132,62 132,72 L132,170 Q132,184 118,184 L82,184 Q68,184 68,170 L68,72 Q68,62 76,62 Z\" fill=\"#F2B705\" opacity=\"0.95\"/>\n  <path d=\"M76,62 L124,62 Q132,62 132,72 L132,170 Q132,184 118,184 L82,184 Q68,184 68,170 L68,72 Q68,62 76,62 Z\" fill=\"none\" stroke=\"#C9852B\" stroke-width=\"2\"/>\n  <rect x=\"68\" y=\"100\" width=\"64\" height=\"42\" fill=\"#FAF3E7\" opacity=\"0.85\"/>\n  <path d=\"M84,108 Q100,100 116,108 Q108,118 100,116 Q92,118 84,108 Z\" fill=\"#E8A33D\"/>\n  <path d=\"M100,116 Q104,128 100,138 Q96,128 100,116 Z\" fill=\"#E8A33D\"/>\n  <circle cx=\"118\" cy=\"122\" r=\"4\" fill=\"#2B2118\"/>\n  <path d=\"M114,124 Q118,128 122,124\" fill=\"none\" stroke=\"#2B2118\" stroke-width=\"1.5\"/>\n  <text x=\"100\" y=\"174\" text-anchor=\"middle\" font-family=\"Tajawal, Arial\" font-size=\"13\" fill=\"#6B4B12\">عسل نحل</text>\n</svg>", "dates": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <ellipse cx=\"100\" cy=\"183\" rx=\"56\" ry=\"9\" fill=\"#000\" opacity=\"0.08\"/>\n  <path d=\"M60,80 L140,80 L146,176 Q147,186 137,186 L63,186 Q53,186 54,176 Z\" fill=\"#6B4226\"/>\n  <path d=\"M60,80 L140,80 L136,64 L64,64 Z\" fill=\"#5A3520\"/>\n  <rect x=\"66\" y=\"98\" width=\"68\" height=\"50\" rx=\"8\" fill=\"#FAF3E7\"/>\n  <g fill=\"#8B5A2B\">\n    <ellipse cx=\"84\" cy=\"116\" rx=\"7\" ry=\"11\" transform=\"rotate(-12 84 116)\"/>\n    <ellipse cx=\"100\" cy=\"112\" rx=\"7\" ry=\"11\" transform=\"rotate(8 100 112)\"/>\n    <ellipse cx=\"116\" cy=\"118\" rx=\"7\" ry=\"11\" transform=\"rotate(-10 116 118)\"/>\n    <ellipse cx=\"92\" cy=\"132\" rx=\"7\" ry=\"11\" transform=\"rotate(15 92 132)\"/>\n    <ellipse cx=\"108\" cy=\"130\" rx=\"7\" ry=\"11\" transform=\"rotate(-15 108 130)\"/>\n  </g>\n  <path d=\"M100,100 Q98,94 100,90\" fill=\"none\" stroke=\"#4F7942\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n  <text x=\"100\" y=\"166\" text-anchor=\"middle\" font-family=\"Tajawal, Arial\" font-size=\"13\" fill=\"#FAF3E7\">تمر</text>\n</svg>", "pasta": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <ellipse cx=\"100\" cy=\"183\" rx=\"58\" ry=\"9\" fill=\"#000\" opacity=\"0.08\"/>\n  <path d=\"M68,68 L132,68 L148,176 Q149,188 137,188 L63,188 Q51,188 52,176 Z\" fill=\"#FAF3E7\"/>\n  <path d=\"M68,68 L132,68 L148,176 Q149,188 137,188 L63,188 Q51,188 52,176 Z\" fill=\"none\" stroke=\"#D8C7A0\" stroke-width=\"2\"/>\n  <path d=\"M70,68 L130,68 L126,52 L74,52 Z\" fill=\"#E3D6B4\"/>\n  <rect x=\"62\" y=\"44\" width=\"76\" height=\"16\" rx=\"5\" fill=\"#D8C7A0\"/>\n  <rect x=\"72\" y=\"92\" width=\"56\" height=\"64\" rx=\"8\" fill=\"#FFFFFF\" opacity=\"0.55\"/>\n  <g stroke=\"#E8A33D\" stroke-width=\"4\" stroke-linecap=\"round\">\n    <line x1=\"80\" y1=\"146\" x2=\"92\" y2=\"98\"/>\n    <line x1=\"90\" y1=\"148\" x2=\"100\" y2=\"96\"/>\n    <line x1=\"100\" y1=\"148\" x2=\"108\" y2=\"96\"/>\n    <line x1=\"110\" y1=\"148\" x2=\"118\" y2=\"98\"/>\n    <line x1=\"120\" y1=\"146\" x2=\"124\" y2=\"100\"/>\n  </g>\n  <text x=\"100\" y=\"168\" text-anchor=\"middle\" font-family=\"Tajawal, Arial\" font-size=\"13\" fill=\"#6B5B3A\">مكرونة</text>\n</svg>", "logo_basket": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M22,40 L78,40 L72,82 Q71,88 65,88 L35,88 Q29,88 28,82 Z\" fill=\"#E8A33D\"/>\n  <path d=\"M22,40 L78,40 L74,52 L26,52 Z\" fill=\"#C9852B\"/>\n  <path d=\"M35,40 Q35,18 50,18 Q65,18 65,40\" fill=\"none\" stroke=\"#2F5233\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  <g stroke=\"#C9852B\" stroke-width=\"2.5\" opacity=\"0.7\">\n    <line x1=\"32\" y1=\"58\" x2=\"35\" y2=\"78\"/>\n    <line x1=\"50\" y1=\"58\" x2=\"50\" y2=\"78\"/>\n    <line x1=\"68\" y1=\"58\" x2=\"65\" y2=\"78\"/>\n  </g>\n</svg>", "eggs": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <ellipse cx=\"100\" cy=\"178\" rx=\"62\" ry=\"9\" fill=\"#000\" opacity=\"0.08\"/>\n  <path d=\"M44,110 Q44,96 60,94 L140,94 Q156,96 156,110 L156,150 Q156,166 140,168 L60,168 Q44,166 44,150 Z\" fill=\"#6B7A4F\"/>\n  <g>\n    <ellipse cx=\"72\" cy=\"128\" rx=\"15\" ry=\"19\" fill=\"#F3E5C3\"/>\n    <ellipse cx=\"100\" cy=\"124\" rx=\"15\" ry=\"19\" fill=\"#F3E5C3\"/>\n    <ellipse cx=\"128\" cy=\"128\" rx=\"15\" ry=\"19\" fill=\"#F3E5C3\"/>\n  </g>\n  <g fill=\"#D9C49A\">\n    <circle cx=\"68\" cy=\"122\" r=\"1.5\"/>\n    <circle cx=\"76\" cy=\"132\" r=\"1.5\"/>\n    <circle cx=\"96\" cy=\"118\" r=\"1.5\"/>\n    <circle cx=\"104\" cy=\"128\" r=\"1.5\"/>\n    <circle cx=\"124\" cy=\"122\" r=\"1.5\"/>\n    <circle cx=\"132\" cy=\"132\" r=\"1.5\"/>\n  </g>\n  <text x=\"100\" y=\"186\" text-anchor=\"middle\" font-family=\"Tajawal, Arial\" font-size=\"12\" fill=\"#6B5B3A\">بيض بلدي</text>\n</svg>", "oil": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <ellipse cx=\"100\" cy=\"183\" rx=\"50\" ry=\"9\" fill=\"#000\" opacity=\"0.08\"/>\n  <rect x=\"86\" y=\"40\" width=\"28\" height=\"22\" rx=\"4\" fill=\"#C9A227\"/>\n  <path d=\"M82,62 L118,62 L130,90 L130,178 Q130,188 120,188 L80,188 Q70,188 70,178 L70,90 Z\" fill=\"#E8A33D\" opacity=\"0.92\"/>\n  <path d=\"M82,62 L118,62 L130,90 L130,178 Q130,188 120,188 L80,188 Q70,188 70,178 L70,90 Z\" fill=\"none\" stroke=\"#C9852B\" stroke-width=\"2\"/>\n  <rect x=\"76\" y=\"108\" width=\"48\" height=\"46\" rx=\"6\" fill=\"#FAF3E7\"/>\n  <circle cx=\"100\" cy=\"124\" r=\"11\" fill=\"#E8A33D\"/>\n  <g fill=\"#F2B705\">\n    <ellipse cx=\"100\" cy=\"111\" rx=\"4\" ry=\"7\"/>\n    <ellipse cx=\"100\" cy=\"137\" rx=\"4\" ry=\"7\"/>\n    <ellipse cx=\"87\" cy=\"124\" rx=\"7\" ry=\"4\"/>\n    <ellipse cx=\"113\" cy=\"124\" rx=\"7\" ry=\"4\"/>\n    <ellipse cx=\"91\" cy=\"115\" rx=\"4\" ry=\"6\" transform=\"rotate(-45 91 115)\"/>\n    <ellipse cx=\"109\" cy=\"133\" rx=\"4\" ry=\"6\" transform=\"rotate(-45 109 133)\"/>\n    <ellipse cx=\"109\" cy=\"115\" rx=\"4\" ry=\"6\" transform=\"rotate(45 109 115)\"/>\n    <ellipse cx=\"91\" cy=\"133\" rx=\"4\" ry=\"6\" transform=\"rotate(45 91 133)\"/>\n  </g>\n  <text x=\"100\" y=\"168\" text-anchor=\"middle\" font-family=\"Tajawal, Arial\" font-size=\"11.5\" fill=\"#7A5A1E\">زيت عباد الشمس</text>\n</svg>", "sugar": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/svg\">\n  <ellipse cx=\"100\" cy=\"183\" rx=\"58\" ry=\"9\" fill=\"#000\" opacity=\"0.08\"/>\n  <path d=\"M68,68 L132,68 L148,176 Q149,188 137,188 L63,188 Q51,188 52,176 Z\" fill=\"#FFFDF8\"/>\n  <path d=\"M68,68 L132,68 L148,176 Q149,188 137,188 L63,188 Q51,188 52,176 Z\" fill=\"none\" stroke=\"#E3DCC8\" stroke-width=\"2\"/>\n  <path d=\"M70,68 L130,68 L126,52 L74,52 Z\" fill=\"#EFE7D4\"/>\n  <rect x=\"62\" y=\"44\" width=\"76\" height=\"16\" rx=\"5\" fill=\"#E3DCC8\"/>\n  <rect x=\"74\" y=\"90\" width=\"52\" height=\"62\" rx=\"10\" fill=\"#3B6FA0\"/>\n  <g fill=\"#FFFFFF\">\n    <rect x=\"83\" y=\"100\" width=\"11\" height=\"11\" rx=\"2\"/>\n    <rect x=\"98\" y=\"100\" width=\"11\" height=\"11\" rx=\"2\"/>\n    <rect x=\"90\" y=\"113\" width=\"11\" height=\"11\" rx=\"2\"/>\n    <rect x=\"106\" y=\"115\" width=\"11\" height=\"11\" rx=\"2\"/>\n    <rect x=\"80\" y=\"127\" width=\"11\" height=\"11\" rx=\"2\"/>\n    <rect x=\"98\" y=\"132\" width=\"11\" height=\"11\" rx=\"2\"/>\n  </g>\n  <text x=\"100\" y=\"168\" text-anchor=\"middle\" font-family=\"Tajawal, Arial\" font-size=\"13\" fill=\"#6B5B3A\">سكر أبيض</text>\n</svg>"};
+
+/* ================= بيانات المنتجات ================= */
+const PRODUCTS = [
+  { id:'rice', name:'أرز أبيض', unit:'الكيلو', price:45, oldPrice:null, category:'grains', icon:'rice' },
+  { id:'sugar', name:'سكر أبيض', unit:'الكيلو', price:38, oldPrice:42, category:'grains', icon:'sugar' },
+  { id:'oil', name:'زيت عباد الشمس', unit:'1 لتر', price:75, oldPrice:null, category:'oils', icon:'oil' },
+  { id:'pasta', name:'مكرونة', unit:'400 جم', price:18, oldPrice:null, category:'grains', icon:'pasta' },
+  { id:'tea', name:'شاي مغلي', unit:'250 جم', price:60, oldPrice:68, category:'drinks', icon:'tea' },
+  { id:'cheese', name:'جبنة بيضاء', unit:'500 جم', price:55, oldPrice:null, category:'dairy', icon:'cheese' },
+  { id:'honey', name:'عسل نحل بلدي', unit:'500 جم', price:120, oldPrice:null, category:'dates_honey', icon:'honey' },
+  { id:'tomato_sauce', name:'صلصة طماطم', unit:'400 جم', price:15, oldPrice:null, category:'cans', icon:'tomato_sauce' },
+  { id:'fava_beans', name:'فول مدمس', unit:'400 جم', price:12, oldPrice:14, category:'cans', icon:'fava_beans' },
+  { id:'milk', name:'لبن جاهز', unit:'1 لتر', price:32, oldPrice:null, category:'dairy', icon:'milk' },
+  { id:'eggs', name:'بيض بلدي', unit:'طبق 30 بيضة', price:110, oldPrice:125, category:'dairy', icon:'eggs' },
+  { id:'dates', name:'تمر', unit:'500 جم', price:65, oldPrice:null, category:'dates_honey', icon:'dates' },
+];
+
+const CATEGORIES = [
+  { id:'all', name:'الكل' },
+  { id:'grains', name:'حبوب ومعلبات' },
+  { id:'oils', name:'زيوت' },
+  { id:'dairy', name:'ألبان وبيض' },
+  { id:'dates_honey', name:'تمور وعسل' },
+  { id:'drinks', name:'مشروبات' },
+  { id:'cans', name:'معلبات' },
+];
+
+/* ================= الحالة ================= */
+let activeCategory = 'all';
+let searchTerm = '';
+let cart = {}; // { productId: qty }
+
+/* ================= عناصر DOM ================= */
+const catScroll = document.getElementById('catScroll');
+const productGrid = document.getElementById('productGrid');
+const resultCount = document.getElementById('resultCount');
+const searchInput = document.getElementById('searchInput');
+const cartBadge = document.getElementById('cartBadge');
+const cartItems = document.getElementById('cartItems');
+const cartCount = document.getElementById('cartCount');
+const cartTotal = document.getElementById('cartTotal');
+const checkoutBtn = document.getElementById('checkoutBtn');
+const cartDrawer = document.getElementById('cartDrawer');
+const overlay = document.getElementById('overlay');
+const toast = document.getElementById('toast');
+const toastText = document.getElementById('toastText');
+
+/* ================= عرض الأقسام ================= */
+function renderCategories(){
+  catScroll.innerHTML = CATEGORIES.map(c => `
+    <button class="chip ${c.id === activeCategory ? 'active' : ''}" data-cat="${c.id}">${c.name}</button>
+  `).join('');
+  catScroll.querySelectorAll('.chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.dataset.cat;
+      renderCategories();
+      renderProducts();
+    });
+  });
+}
+
+/* ================= عرض المنتجات ================= */
+function fmtPrice(n){ return n.toLocaleString('ar-EG') + ' ج.م'; }
+
+function getFilteredProducts(){
+  return PRODUCTS.filter(p => {
+    const matchesCat = activeCategory === 'all' || p.category === activeCategory;
+    const matchesSearch = p.name.includes(searchTerm.trim());
+    return matchesCat && matchesSearch;
+  });
+}
+
+function renderProducts(){
+  const list = getFilteredProducts();
+  resultCount.textContent = list.length ? `${list.length} منتج` : '';
+
+  if(list.length === 0){
+    productGrid.innerHTML = `
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <h3>مفيش منتجات بالمواصفات دي</h3>
+        <p>جرب تدور بكلمة تانية أو اختار قسم مختلف.</p>
+      </div>`;
+    return;
+  }
+
+  productGrid.innerHTML = list.map(p => {
+    const qty = cart[p.id] || 0;
+    const discount = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+    return `
+    <article class="product-card">
+      <div class="product-image">
+        ${discount > 0 ? `<div class="stamp">خصم<strong>${discount}%</strong></div>` : ''}
+        ${ICONS[p.icon]}
+      </div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-unit">${p.unit}</div>
+      <div class="product-footer">
+        <div class="price-wrap">
+          <span class="price">${fmtPrice(p.price)}</span>
+          ${p.oldPrice ? `<span class="price-old">${fmtPrice(p.oldPrice)}</span>` : ''}
+        </div>
+        <div class="qty-zone" data-id="${p.id}">
+          ${qty === 0 ? `
+            <button class="add-btn" data-action="add" data-id="${p.id}" aria-label="أضف ${p.name} للسلة">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          ` : `
+            <div class="qty-stepper">
+              <button data-action="dec" data-id="${p.id}" aria-label="قلل الكمية">−</button>
+              <span class="qty-val">${qty}</span>
+              <button data-action="inc" data-id="${p.id}" aria-label="زود الكمية">+</button>
+            </div>
+          `}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+
+  productGrid.querySelectorAll('[data-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+      if(action === 'add' || action === 'inc') addToCart(id);
+      if(action === 'dec') removeOneFromCart(id);
+    });
+  });
+}
+
+/* ================= منطق السلة ================= */
+function addToCart(id){
+  cart[id] = (cart[id] || 0) + 1;
+  const product = PRODUCTS.find(p => p.id === id);
+  showToast(`اتضافت "${product.name}" للسلة`);
+  syncCartUI();
+}
+
+function removeOneFromCart(id){
+  if(!cart[id]) return;
+  cart[id] -= 1;
+  if(cart[id] <= 0) delete cart[id];
+  syncCartUI();
+}
+
+function removeFromCart(id){
+  delete cart[id];
+  syncCartUI();
+}
+
+function getCartEntries(){
+  return Object.entries(cart).map(([id, qty]) => {
+    const product = PRODUCTS.find(p => p.id === id);
+    return { product, qty };
+  }).filter(e => e.product);
+}
+
+function syncCartUI(){
+  const entries = getCartEntries();
+  const totalQty = entries.reduce((s, e) => s + e.qty, 0);
+  const totalPrice = entries.reduce((s, e) => s + e.qty * e.product.price, 0);
+
+  cartBadge.textContent = totalQty;
+  cartBadge.classList.remove('pop');
+  void cartBadge.offsetWidth;
+  cartBadge.classList.add('pop');
+
+  cartCount.textContent = totalQty;
+  cartTotal.textContent = fmtPrice(totalPrice);
+  checkoutBtn.disabled = totalQty === 0;
+
+  if(entries.length === 0){
+    cartItems.innerHTML = `
+      <div class="cart-empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <h4>السلة لسه فاضية</h4>
+        <p>دور على حاجة حلوة من المنتجات وضيفها هنا.</p>
+      </div>`;
+  } else {
+    cartItems.innerHTML = entries.map(({product, qty}) => `
+      <div class="cart-row">
+        <div class="ci-img">${ICONS[product.icon]}</div>
+        <div class="ci-info">
+          <h5>${product.name}</h5>
+          <span>${product.unit} × ${qty}</span>
+          <div class="ci-remove" data-remove="${product.id}">إزالة</div>
+        </div>
+        <div class="ci-right">
+          <span class="ci-price">${fmtPrice(product.price * qty)}</span>
+          <div class="qty-stepper">
+            <button data-action="dec" data-id="${product.id}">−</button>
+            <span class="qty-val">${qty}</span>
+            <button data-action="inc" data-id="${product.id}">+</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    cartItems.querySelectorAll('[data-remove]').forEach(el => {
+      el.addEventListener('click', () => removeFromCart(el.dataset.remove));
+    });
+    cartItems.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        if(btn.dataset.action === 'inc') addToCart(id);
+        if(btn.dataset.action === 'dec') removeOneFromCart(id);
+      });
+    });
+  }
+
+  renderProducts();
+}
+
+/* ================= التوست ================= */
+let toastTimer = null;
+function showToast(msg){
+  toastText.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+/* ================= فتح وقفل السلة ================= */
+const cartOpenBtn = document.getElementById('cartOpenBtn');
+const cartCloseBtn = document.getElementById('cartCloseBtn');
+
+function openCart(){
+  cartDrawer.classList.add('open');
+  overlay.classList.add('show');
+}
+function closeCart(){
+  cartDrawer.classList.remove('open');
+  overlay.classList.remove('show');
+}
+cartOpenBtn.addEventListener('click', openCart);
+cartCloseBtn.addEventListener('click', closeCart);
+overlay.addEventListener('click', closeCart);
+
+checkoutBtn.addEventListener('click', () => {
+  showToast('تم إرسال طلبك! هنتواصل معاك للتأكيد 🎉');
+  cart = {};
+  syncCartUI();
+  closeCart();
+});
+
+/* ================= البحث ================= */
+searchInput.addEventListener('input', (e) => {
+  searchTerm = e.target.value;
+  renderProducts();
+});
+
+/* ================= التشغيل الأول ================= */
+renderCategories();
+renderProducts();
+syncCartUI();
+
+</script>
+</body>
+</html>
